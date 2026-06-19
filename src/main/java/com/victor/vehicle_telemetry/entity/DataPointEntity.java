@@ -11,7 +11,7 @@ import java.time.Instant;
         name = "data_points",
         indexes = {
                 @Index(name = "idx_datapoint_lap", columnList = "lap_id"),
-                @Index(name = "idx_datapoint_time", columnList = "timeStamp")
+                @Index(name = "idx_datapoint_time", columnList = "time_stamp")
         }
 )
 public class DataPointEntity {
@@ -23,7 +23,7 @@ public class DataPointEntity {
     @Column(nullable = false)
     private String tagName;
 
-    @Column(nullable = false)
+    @Column(name = "\"value\"", nullable = false)
     private float value;
 
     @Enumerated(EnumType.STRING)
@@ -44,8 +44,7 @@ public class DataPointEntity {
     // --- CONSTRUCTOR ---
     public DataPointEntity() {}
 
-    public DataPointEntity(long id, String tagName, float value, Quality quality, Instant timeStamp, LapEntity lap) {
-        this.id = id;
+    public DataPointEntity(String tagName, float value, Quality quality, Instant timeStamp, LapEntity lap) {
         this.tagName = tagName;
         this.value = value;
         this.quality = quality;
