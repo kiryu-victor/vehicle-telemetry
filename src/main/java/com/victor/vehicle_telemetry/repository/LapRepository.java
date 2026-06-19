@@ -8,15 +8,8 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface LapRepository extends JpaRepository<LapEntity, Long> {
-    // QUERIES
+    // JPA QUERIES
+    LapEntity findByLapNumber(int lapNumber);
+
     LapEntity findFirstByOrderByLapNumberDesc();
-
-
-    // NATIVE QUERIES
-    @Query(value = """
-            SELECT COUNT(*)
-            FROM laps
-            WHERE lap_number = :lapNumber
-            """, nativeQuery = true)
-    List<Object[]> findByLapNumber(@Param("lapNumber") long lapNumber);
 }

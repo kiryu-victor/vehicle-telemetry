@@ -8,7 +8,7 @@ import java.time.Instant;
 @Table(
         name = "laps",
         indexes = {
-                @Index(name = "idx_lap_number", columnList = "lapNumber")
+                @Index(name = "idx_lap_number", columnList = "lap_number")
         }
 )
 public class LapEntity {
@@ -41,8 +41,7 @@ public class LapEntity {
     public LapEntity() {
     }
 
-    public LapEntity(long id, long lapNumber, Instant timeStart, int sector1Ms, int sector2Ms, int sector3Ms, int lapTimeMs) {
-        this.id = id;
+    public LapEntity(long lapNumber, Instant timeStart, int sector1Ms, int sector2Ms, int sector3Ms, int lapTimeMs) {
         this.lapNumber = lapNumber;
         this.timeStart = timeStart;
         this.sector1Ms = sector1Ms;
