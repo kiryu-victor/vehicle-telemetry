@@ -1,10 +1,7 @@
 package com.victor.vehicle_telemetry.controller;
 
 import com.victor.vehicle_telemetry.service.SeedService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -22,5 +19,18 @@ public class AdminController {
         String result = ss.seedSession(laps);
 
         return String.format("Seeded %s points for %d laps", result, laps);
+    }
+
+
+    // --- DELETE ---
+    @DeleteMapping
+    public String deleteData(@RequestParam(required = false) String tag) {
+        int deleted = ss.deleteData(tag);
+
+        if (tag != null) {
+            return String.format("Deleted %d points for tag '%s'", deleted, tag);
+        } else {
+            return String.format("Deleted %d points", deleted);
+        }
     }
 }

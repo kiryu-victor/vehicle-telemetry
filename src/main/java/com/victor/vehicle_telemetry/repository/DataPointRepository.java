@@ -9,5 +9,8 @@ import java.util.List;
 @Repository
 public interface DataPointRepository extends JpaRepository<DataPointEntity, Long> {
     // QUERIES
+    List<DataPointEntity> findByTagName(String tagName);
     List<DataPointEntity> findByTagNameAndLap_LapNumber(String tagName, int lapNumber);
+
+
 }

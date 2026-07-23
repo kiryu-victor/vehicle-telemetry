@@ -373,4 +373,20 @@ public class SeedService {
         }
         return Quality.BAD;
     }
+
+
+
+    // DELETE TAG
+    @Transactional
+    public int deleteData(String tagName) {
+        if (tagName != null) {
+            List<DataPointEntity> points = dataPointRepository.findByTagName(tagName);
+            dataPointRepository.deleteAll(points);
+            return points.size();
+        } else {
+            long count = dataPointRepository.count();
+            dataPointRepository.deleteAll();
+            return (int) count;
+        }
+    }
 }
