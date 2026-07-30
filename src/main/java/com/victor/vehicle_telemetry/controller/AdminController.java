@@ -14,13 +14,11 @@ public class AdminController {
 
     // --- CREATE ---
     @PostMapping("/seed")
-    public String seedData(
-            @RequestParam(defaultValue = "1") int laps) {
+    public String seedData(@RequestParam(defaultValue = "1") int laps) {
         String result = ss.seedSession(laps);
 
         return String.format("Seeded %s points for %d laps", result, laps);
     }
-
 
     // --- DELETE ---
     @DeleteMapping

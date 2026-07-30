@@ -18,7 +18,6 @@ public class LapService {
         this.lapRepository = lapRepository;
     }
 
-
     public LapResponse toResponse(LapEntity entity) {
         return new LapResponse(
                 entity.getLapNumber(),
@@ -29,8 +28,6 @@ public class LapService {
                 entity.getLapTimeMs()
         );
     }
-
-
 
     public Page<LapResponse> getAllLaps(int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by("lapNumber").ascending());
