@@ -23,7 +23,6 @@ public class SeedService {
         this.dataPointRepository = dataPointRepository;
     }
 
-
     // --- TRACK ZONE ---
     private record TrackZone(double start, double end, String type) {}
 
@@ -60,7 +59,6 @@ public class SeedService {
             new TrackZone(0.95,1.00, "straight")
     );
 
-
     // --- TAG DEFINITION ---
     // Associates tag name with its sample rate  (in Hz)
     private record TagDefinition(String name, int sampleRateHz) {}
@@ -73,7 +71,6 @@ public class SeedService {
             new TagDefinition("tyre_temp_fl", 20),
             new TagDefinition("brake_temp_fl", 20)
     );
-
 
     // --- RPM ---
     // Oversimplified
@@ -131,7 +128,6 @@ public class SeedService {
         return (float)(start + (end - start) * t);
     }
 
-
     // --- THROTTLE POSITION ---
     // Oversimplified
         // Not taking into account lift, coast, lifting for high speed corner instead of braking...
@@ -145,7 +141,6 @@ public class SeedService {
             default -> 0;   // No throttle under braking
         };
     }
-
 
     // --- FUEL ---
     // Oversimplified
@@ -233,12 +228,6 @@ public class SeedService {
         };
     }
 
-
-
-
-
-
-
     // Simulated session of lapCount amount of laps
     // Oversimplified with no errors nor traffic
     @Transactional
@@ -281,7 +270,6 @@ public class SeedService {
         return "Laps created: " + laps.size() + "\nData points created: " + dataPoints.size();
     }
 
-
     public LapEntity generateLap(int lapNumber, Instant previousLapEnd) {
         // Needs to have mockup sector times that are somewhat consistent
         // Thinking of marking a base time and adding some randomized time
@@ -311,7 +299,6 @@ public class SeedService {
     public int generateRandomTime() {
         return (int) (Math.random() * 500);
     }
-
 
     public List<DataPointEntity> generateDataPoints(LapEntity lap) {
         // TODO: keep in mind that the rate is the same and it shouldn't start at the 0ms of the lap
@@ -348,9 +335,6 @@ public class SeedService {
         return dataPoints;
     }
 
-
-
-
     public float valueForTag(String tagName, double trackPosition, long lapNumber) {
         return switch (tagName) {
             case "engine_rpm" -> getRpm(trackPosition, lapNumber);
@@ -363,7 +347,6 @@ public class SeedService {
         };
     }
 
-
     public Quality valueForQuality() {
         int generateRandom = (int) (Math.random() * 100);
         if (generateRandom < 95) {
@@ -373,8 +356,6 @@ public class SeedService {
         }
         return Quality.BAD;
     }
-
-
 
     // DELETE TAG
     @Transactional

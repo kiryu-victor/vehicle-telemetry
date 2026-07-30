@@ -2,6 +2,8 @@ package com.victor.vehicle_telemetry.repository;
 
 import com.victor.vehicle_telemetry.entity.DataPointEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,5 +14,53 @@ public interface DataPointRepository extends JpaRepository<DataPointEntity, Long
     List<DataPointEntity> findByTagName(String tagName);
     List<DataPointEntity> findByTagNameAndLap_LapNumber(String tagName, int lapNumber);
 
+    // AGGREGATION QUERIES
+    // NOTE: dp."value" instead of dp.value because value is a reserved word
+    @Query(value = """
+            SELECT AVG(dp."value")
+            FROM data_points dp
+            JOIN laps l ON dp.lap_id = l.id
+            WHERE dp.tag_name = :tagName
+            AND l.lap_number = :lapNumber
+            """, nativeQuery = true)
+    Double avgByTagAndLap(
+            @Param("tagName") String tagName,
+            @Param("lapNumber") long lapNumber
+    );
 
+    @Query(value = """
+            SELECT MIN(dp."value")
+            FROM data_points dp
+            JOIN laps l ON dp.lap_id = l.id
+            WHERE dp.tag_name = :tagName
+            AND l.lap_number = :lapNumber
+            """, nativeQuery = true)
+    Double minByTagAndLap(
+            @Param("tagName") String tagName,
+            @Param("lapNumber") long lapNumber
+    );
+
+    @Query(value = """
+            SELECT MAX(dp."value")
+            FROM data_points dp
+            JOIN laps l ON dp.lap_id = l.id
+            WHERE dp.tag_name = :tagName
+            AND l.lap_number = :lapNumber
+            """, nativeQuery = true)
+    Double maxByTagAndLap(
+            @Param("tagName") String tagName,
+            @Param("lapNumber") long lapNumber
+    );
+
+    @Query(value = """
+            SELECT COUNT(*)
+            FROM data_points dp
+            JOIN laps l ON dp.lap_id = l.id
+            WHERE dp.tag_name = :tagName
+            AND l.lap_number = :lapNumber
+            """, nativeQuery = true)
+    Long countByTagAndLap(
+            @Param("tagName") String tagName,
+            @Param("lapNumber") long lapNumber
+    );
 }

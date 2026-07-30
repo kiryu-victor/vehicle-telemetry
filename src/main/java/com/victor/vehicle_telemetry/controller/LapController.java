@@ -26,12 +26,10 @@ public class LapController {
         return ls.getAllLaps(page, size);
     }
 
-
     @GetMapping("/api/laps/latest")
     public LapResponse latestLap() {
         return ls.getLatestLap();
     }
-
 
     @GetMapping("/api/laps/{lapNumber}")
     public LapResponse getLapByNumber(@PathVariable long lapNumber) {

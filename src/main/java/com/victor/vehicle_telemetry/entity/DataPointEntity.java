@@ -23,6 +23,7 @@ public class DataPointEntity {
     @Column(nullable = false)
     private String tagName;
 
+    // NOTE: named "value" because value is a reserved word.
     @Column(name = "\"value\"", nullable = false)
     private float value;
 
