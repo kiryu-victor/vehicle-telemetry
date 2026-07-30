@@ -63,4 +63,19 @@ public interface DataPointRepository extends JpaRepository<DataPointEntity, Long
             @Param("tagName") String tagName,
             @Param("lapNumber") long lapNumber
     );
+
+    @Query(value = """
+            SELECT COUNT(*)
+            FROM data_points dp
+            JOIN laps l ON dp.lap_id = l.id
+            WHERE dp.tag_name = 'tyre_temp_fl'
+            AND l.lap_number = :lapNumber
+            AND dp."value" >= :minTemp
+            AND dp."value" <= :maxTemp
+            """, nativeQuery = true)
+    Long countTyrePointsWindow(
+            @Param("lapNumber") long lapNumber,
+            @Param("minTemp") float minTemp,
+            @Param("maxTemp") float maxTemp
+    );
 }
