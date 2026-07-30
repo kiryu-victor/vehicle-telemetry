@@ -2,6 +2,7 @@ package com.victor.vehicle_telemetry.service;
 
 import com.victor.vehicle_telemetry.dto.AggregateResponse;
 import com.victor.vehicle_telemetry.dto.SectorAnalysisResponse;
+import com.victor.vehicle_telemetry.dto.TyreWindowResponse;
 import com.victor.vehicle_telemetry.entity.LapEntity;
 import com.victor.vehicle_telemetry.exception.ResourceNotFoundException;
 import com.victor.vehicle_telemetry.repository.DataPointRepository;
@@ -18,7 +19,7 @@ public class AnalysisService {
     }
 
     public SectorAnalysisResponse getSectors(long lapNumber) {
-        LapEntity lap = lapRepository.findByLapNumber((int) lapNumber);
+        LapEntity lap = lapRepository.findByLapNumber(lapNumber);
         if (lap == null) {
             throw new ResourceNotFoundException("Lap not found: " + lapNumber);
         }
@@ -48,7 +49,7 @@ public class AnalysisService {
             throw new IllegalArgumentException("Tag name can't be null nor empty");
         }
 
-        LapEntity lap = lapRepository.findByLapNumber((int) lapNumber);
+        LapEntity lap = lapRepository.findByLapNumber(lapNumber);
 
         if (lap == null) throw new ResourceNotFoundException("Lap not found: " + lapNumber);
 
@@ -62,5 +63,23 @@ public class AnalysisService {
         }
 
         return new AggregateResponse(tagName, lapNumber, avg, min, max, count);
+    }
+
+    public TyreWindowResponse getTyreWindow(long lapNumber) {
+        LapEntity lap = lapRepository.findByLapNumber(lapNumber);
+        if (lap == null) throw new ResourceNotFoundException("Lap not found: " + lapNumber);
+
+        float minTemp = 70.0f;
+        float maxTemp = 100.0f;
+
+        Long totalPoints = dataPointRepository.countByTagAndLap("tyre_temp_fl", lapNumber);
+        Long pointsInWindow = dataPointRepository.countTyrePointsWindow(lapNumber, minTemp, maxTemp);
+
+        double percentage = (double) pointsInWindow / totalPoints * 100.0;
+
+        return new TyreWindowResponse(
+                lapNumber, minTemp, maxTemp, totalPoints, pointsInWindow,
+                Math.round(percentage * 100.0) / 100.0
+        );
     }
 }
