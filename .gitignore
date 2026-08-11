@@ -25,3 +25,4 @@ replay_pid*
 
 # Custom
 src/main/resources/application.properties
+/graphify-out/

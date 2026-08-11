@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 
 import java.time.Instant;
 
-
 @Entity
 @Table(
         name = "data_points",
@@ -53,47 +52,25 @@ public class DataPointEntity {
         this.lap = lap;
     }
 
-
-    // --- GETTERS & SETTERS ---
-    public long getId() {
-        return id;
-    }
-    public void setId(long id) {
-        this.id = id;
-    }
-
+    // --- GETTER ---
+    // Doesn't need to get the id as we don't want to show it to the user
     public String getTagName() {
         return tagName;
-    }
-    public void setTagName(String tagName) {
-        this.tagName = tagName;
     }
 
     public float getValue() {
         return value;
     }
-    public void setValue(float value) {
-        this.value = value;
-    }
 
     public Quality getQuality() {
         return quality;
-    }
-    public void setQuality(Quality quality) {
-        this.quality = quality;
     }
 
     public Instant getTimeStamp() {
         return timeStamp;
     }
-    public void setTimeStamp(Instant timeStamp) {
-        this.timeStamp = timeStamp;
-    }
 
     public LapEntity getLap() {
         return lap;
-    }
-    public void setLap(LapEntity lap) {
-        this.lap = lap;
     }
 }

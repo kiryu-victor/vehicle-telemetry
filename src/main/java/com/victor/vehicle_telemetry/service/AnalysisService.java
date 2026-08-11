@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 public class AnalysisService {
     private final LapRepository lapRepository;
     private final DataPointRepository dataPointRepository;
-    public AnalysisService(LapRepository lapRepository, DataPointRepository dps, DataPointRepository dataPointRepository) {
+    public AnalysisService(LapRepository lapRepository, DataPointRepository dataPointRepository) {
         this.lapRepository = lapRepository;
         this.dataPointRepository = dataPointRepository;
     }
@@ -73,12 +73,23 @@ public class AnalysisService {
         float maxTemp = 100.0f;
 
         Long totalPoints = dataPointRepository.countByTagAndLap("tyre_temp_fl", lapNumber);
-        Long pointsInWindow = dataPointRepository.countTyrePointsWindow(lapNumber, minTemp, maxTemp);
+        long total = (totalPoints == null) ? 0L : totalPoints;
 
-        double percentage = (double) pointsInWindow / totalPoints * 100.0;
+        if (total == 0) {
+            throw new ResourceNotFoundException("No tyre temperature data for lap: " + lapNumber);
+        }
+
+        Long pointsInWindow = dataPointRepository.countTyrePointsInWindow(lapNumber, minTemp, maxTemp);
+        long inWindow = (pointsInWindow == null) ? 0L : pointsInWindow;
+
+        double percentage = (double) inWindow / total * 100.0;
 
         return new TyreWindowResponse(
-                lapNumber, minTemp, maxTemp, totalPoints, pointsInWindow,
+                lapNumber,
+                minTemp,
+                maxTemp,
+                total,
+                inWindow,
                 Math.round(percentage * 100.0) / 100.0
         );
     }
