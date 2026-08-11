@@ -23,7 +23,6 @@ public class LapEntity {
     @Column(nullable = false)
     private Instant timeStart;
 
-    // If car doesn't complete the sector, value is null
     @Column
     private int sector1Ms;
 
@@ -50,15 +49,7 @@ public class LapEntity {
         this.lapTimeMs = lapTimeMs;
     }
 
-
-    // --- GETTER & SETTER ---
-    public long getId() {
-        return id;
-    }
-    public void setId(long id) {
-        this.id = id;
-    }
-
+    // --- GETTER ---
     public long getLapNumber() {
         return lapNumber;
     }
@@ -69,35 +60,20 @@ public class LapEntity {
     public Instant getTimeStart() {
         return timeStart;
     }
-    public void setTimeStart(Instant timeStart) {
-        this.timeStart = timeStart;
-    }
 
     public int getSector1Ms() {
         return sector1Ms;
-    }
-    public void setSector1Ms(int sector1Ms) {
-        this.sector1Ms = sector1Ms;
     }
 
     public int getSector2Ms() {
         return sector2Ms;
     }
-    public void setSector2Ms(int sector2Ms) {
-        this.sector2Ms = sector2Ms;
-    }
 
     public int getSector3Ms() {
         return sector3Ms;
     }
-    public void setSector3Ms(int sector3Ms) {
-        this.sector3Ms = sector3Ms;
-    }
 
     public int getLapTimeMs() {
         return lapTimeMs;
-    }
-    public void setLapTimeMs(int lapTimeMs) {
-        this.lapTimeMs = lapTimeMs;
     }
 }
